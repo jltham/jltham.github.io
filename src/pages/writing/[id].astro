@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    {d.placeholder && <Placeholder />}
+    <h1>{d.title}</h1>
+    {d.date && <p class="meta"><time datetime={d.date.toISOString()}>{d.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</time></p>}
+    <Content />
+  </article>
+</Base>
