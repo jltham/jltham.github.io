@@ -7,48 +7,57 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const writing = await getCollection('writing');
 ---
 <Base>
-  <h1>{SITE.tagline}</h1>
-  <p class="lede muted">
-    <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
-    TODO: who I am and what I work on, in two sentences.
-  </p>
+  <section class="hero">
+    <h1>{SITE.tagline}</h1>
+    <p class="lede">
+      <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
+      TODO: who I am and what I work on, in two sentences.
+    </p>
+  </section>
 
-  <h2 id="projects">Projects</h2>
-  <p class="muted">Each write-up leads with one number and one thing that went wrong, then shows how AI was used to build it.</p>
-  <ul class="project-list">
-    {projects.map((p) => (
-      <li>
-        <h3>
-          <a href={`/projects/${p.id}/`}>{p.data.title}</a>
-          <span class="status">{p.data.status.replace('-', ' ')}</span>
-        </h3>
-        <p>{p.data.summary}</p>
-        <p class="muted">
-          <span class="figure">{p.data.headline.value}{p.data.headline.unit && ` ${p.data.headline.unit}`}</span>
-          {' '}· {p.data.headline.context}
-        </p>
-      </li>
-    ))}
-  </ul>
+  <section aria-labelledby="projects">
+    <h2 id="projects" class="label">Projects</h2>
+    <p class="section-note">Each write-up leads with one number and one thing that went wrong, then shows how AI was used to build it.</p>
+    <ol class="project-list">
+      {projects.map((p, i) => (
+        <li>
+          <a class="project-card" href={`/projects/${p.id}/`}>
+            <span class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="body">
+              <span class="title">{p.data.title}</span>
+              <span class="summary">{p.data.summary}</span>
+              <span class="status">{p.data.status.replace('-', ' ')}</span>
+            </span>
+            <span class="figure">
+              <span class="value">{p.data.headline.value}</span>
+              {p.data.headline.unit && <span class="unit">{p.data.headline.unit}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
 
   {writing.length > 0 && (
-    <>
-      <h2 id="writing">Writing</h2>
+    <section aria-labelledby="writing">
+      <h2 id="writing" class="label">Writing</h2>
       <ul class="writing-list">
         {writing.map((w) => (
           <li>
             <a href={`/writing/${w.id}/`}>{w.data.title}</a>
-            <span class="muted"> · {w.data.summary}</span>
+            <p>{w.data.summary}</p>
           </li>
         ))}
       </ul>
-    </>
+    </section>
   )}
 
-  <h2 id="about">About</h2>
-  <p>
-    TODO: a short paragraph. Current role in general terms (no confidential detail), what kind of work you want next,
-    and how to reach you.
-  </p>
-  {SITE.links.cv && <p><a href={SITE.links.cv}>CV (PDF)</a></p>}
+  <section aria-labelledby="about">
+    <h2 id="about" class="label">About</h2>
+    <p>
+      TODO: a short paragraph. Current role in general terms (no confidential detail), what kind of work you want next,
+      and how to reach you.
+    </p>
+    {SITE.links.cv && <p><a href={SITE.links.cv}>CV (PDF)</a></p>}
+  </section>
 </Base>

@@ -13,50 +13,57 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 <Base title={d.title} description={d.summary}>
-  <article>
+  <article class="case">
     {d.placeholder && <Placeholder />}
-    <h1>{d.title}</h1>
-    <p class="meta">
-      <span class="status" style="margin-left:0">{d.status.replace('-', ' ')}</span>
-      {d.stack.length > 0 && <> · {d.stack.join(', ')}</>}
-      {d.repo && <> · <a href={d.repo}>Code</a></>}
-    </p>
-    <p class="question">{d.question}</p>
+    <header class="case-header">
+      <p class="eyebrow">
+        <span class="status">{d.status.replace('-', ' ')}</span>
+        {d.repo && <a href={d.repo}>View code</a>}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.question}</p>
+      {d.stack.length > 0 && (
+        <ul class="stack" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+      )}
+    </header>
 
     <div class="key-facts">
       <section aria-labelledby="number">
-        <h2 id="number">The number</h2>
-        <p class="number">{d.headline.value}{d.headline.unit && <span> {d.headline.unit}</span>}</p>
-        <p class="muted">{d.headline.context}</p>
+        <h2 id="number" class="label">The number</h2>
+        <p class="number">{d.headline.value}{d.headline.unit && <span class="unit"> {d.headline.unit}</span>}</p>
+        <p class="fact-note">{d.headline.context}</p>
       </section>
       <section aria-labelledby="failure">
-        <h2 id="failure">What went wrong</h2>
-        <p><strong>{d.failure.title}</strong></p>
-        <p class="muted">{d.failure.detail}</p>
+        <h2 id="failure" class="label">What went wrong</h2>
+        <p class="failure-title">{d.failure.title}</p>
+        <p class="fact-note">{d.failure.detail}</p>
       </section>
     </div>
 
-    <Content />
+    <div class="prose">
+      <Content />
+    </div>
 
-    <h2 id="how-this-was-built">How this was built</h2>
-    <p class="muted">
-      A curated set of moments where AI did real work on this project: the prompt, the model, the harness,
-      what I kept, and what I threw out.
-    </p>
-    {d.aiMoments.map((m, i) => (
-      <section class="moment" aria-labelledby={`moment-${i + 1}`}>
-        <h3 id={`moment-${i + 1}`}>{i + 1}. {m.task}</h3>
-        <dl>
-          <dt>Model</dt><dd><code>{m.model}</code></dd>
-          <dt>Harness</dt><dd>{m.harness}</dd>
-        </dl>
-        <pre><code>{m.prompt}</code></pre>
-        <div class="verdict">
-          <p><strong>Kept:</strong> {m.accepted}</p>
-          <p><strong>Rejected:</strong> {m.rejected}</p>
-          <p><strong>Why:</strong> {m.why}</p>
-        </div>
-      </section>
-    ))}
+    <section class="built" aria-labelledby="how-this-was-built">
+      <h2 id="how-this-was-built">How this was built</h2>
+      <p class="section-note">
+        A curated set of moments where AI did real work on this project: the prompt, the model, the harness,
+        what I kept, and what I threw out.
+      </p>
+      <ol class="moments">
+        {d.aiMoments.map((m, i) => (
+          <li class="moment" aria-labelledby={`moment-${i + 1}`}>
+            <h3 id={`moment-${i + 1}`}>{m.task}</h3>
+            <p class="moment-meta"><code>{m.model}</code> <span aria-hidden="true">·</span> {m.harness}</p>
+            <pre class="prompt"><code>{m.prompt}</code></pre>
+            <dl class="verdict">
+              <dt>Kept</dt><dd>{m.accepted}</dd>
+              <dt>Rejected</dt><dd>{m.rejected}</dd>
+              <dt>Why</dt><dd>{m.why}</dd>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
   </article>
 </Base>
