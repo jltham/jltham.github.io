@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
+import Schematic from '../components/Schematic.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const writing = await getCollection('writing');
@@ -16,7 +17,8 @@ const principles = [
 <Base>
   <section class="hero">
     <h1 class="rise" style="--i:0">{SITE.tagline.split(' ').map((w, i) => <>{i > 0 && ' '}{w.includes('-') ? <span class="nowrap">{w}</span> : w}</>)}</h1>
-    <p class="lede rise" style="--i:1">
+    <div class="rise" style="--i:1"><Schematic id="hero" mode="hero" /></div>
+    <p class="lede rise" style="--i:2">
       <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
       TODO: who I am and what I work on, in two sentences.
     </p>
@@ -24,28 +26,27 @@ const principles = [
 
   <section aria-labelledby="work" class="block">
     <h2 id="work" class="section-title">Work</h2>
-    <div class="index-table" role="table" aria-label="Projects">
-      <div class="index-row index-head" role="row">
-        <span role="columnheader">#</span>
-        <span role="columnheader">Project</span>
-        <span role="columnheader" class="col-area">Area</span>
-        <span role="columnheader" class="col-num">Result</span>
-      </div>
+    <ol class="tiles">
       {projects.map((p, i) => (
-        <a class="index-row reveal" role="row" href={`/projects/${p.id}/`}>
-          <span role="cell" class="col-id">P{i + 1}</span>
-          <span role="cell" class="col-main">
-            <span class="row-title" style={`view-transition-name: title-${p.id}`}>{p.data.title}</span>
-            <span class="row-summary">{p.data.summary}</span>
-            <span class="row-status">{p.data.status.replace('-', ' ')}</span>
-          </span>
-          <span role="cell" class="col-area">{p.data.area}</span>
-          <span role="cell" class="col-num">
-            {p.data.headline.value}{p.data.headline.unit && <span class="unit"> {p.data.headline.unit}</span>}
-          </span>
-        </a>
+        <li class="reveal" data-project={p.id}>
+          <a class="tile" href={`/projects/${p.id}/`}>
+            <span class="tile-fig">
+              <Schematic id={p.id} />
+              <span class="fig-cap">Fig. {i + 1} · {p.data.area}</span>
+            </span>
+            <span class="tile-body">
+              <span class="row-title" style={`view-transition-name: title-${p.id}`}>{p.data.title}</span>
+              <span class="row-summary">{p.data.summary}</span>
+              <span class="tile-meta">
+                <span>result: <b>{p.data.headline.value}{p.data.headline.unit && ` ${p.data.headline.unit}`}</b></span>
+                <span>status: {p.data.status.replace('-', ' ')}</span>
+              </span>
+              <span class="teaser"><span class="teaser-k">what broke</span> {p.data.failure.title}</span>
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ol>
   </section>
 
   <section aria-labelledby="approach" class="block">

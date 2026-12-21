@@ -21,6 +21,8 @@ Requires Node 22.23 or later.
 
 ## Adding a project write-up
 
+Each project also gets an animated schematic in `src/components/Schematic.astro` (add a case for the new id) and a signal colour in `global.css` under "Per-project signal colours". Schematics show what the system does, never a result.
+
 Create `src/content/projects/<slug>.md`. The slug becomes `/projects/<slug>/`. Frontmatter:
 
 | Field | Required | What goes in it |
