@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">{SITE.name}</a>
+      <nav aria-label="Primary">
+        <a href="/#projects" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
+        <a href="/#writing" aria-current={path.startsWith('/writing') ? 'page' : undefined}>Writing</a>
+        <a href="/#about">About</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        <a href={SITE.links.github}>GitHub</a>
+        {SITE.links.linkedin && <> · <a href={SITE.links.linkedin}>LinkedIn</a></>}
+        {SITE.links.email && <> · <a href={`mailto:${SITE.links.email}`}>Email</a></>}
+      </p>
+      <p class="muted">Static HTML, no tracking, no client-side JavaScript. <a href="https://github.com/jltham/jltham.github.io">Source</a>.</p>
+    </footer>
+  </body>
+</html>

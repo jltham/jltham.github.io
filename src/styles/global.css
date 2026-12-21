@@ -1,0 +1,142 @@
+/*
+ * One column, system fonts, no web fonts to download, no animation.
+ * Colours come from two variables per mode so the dark theme is automatic.
+ */
+:root {
+  --bg: #fdfdfc;
+  --fg: #1a1a1a;
+  --muted: #5c5c5c;
+  --rule: #e4e4e0;
+  --accent: #1f5fbf;
+  --note-bg: #fff6d6;
+  --note-fg: #5a4500;
+  --code-bg: #f3f3f0;
+  --measure: 42rem;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --fg: #e8e8e6;
+    --muted: #a0a09c;
+    --rule: #2e2e2c;
+    --accent: #7fb0ff;
+    --note-bg: #3a3214;
+    --note-fg: #f3e2a6;
+    --code-bg: #1f1f1e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 100%;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: var(--measure);
+  padding: 2rem 1.25rem 4rem;
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; }
+
+h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.25rem; margin: 3rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.5rem; }
+
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+pre {
+  background: var(--code-bg);
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  border-radius: 4px;
+}
+
+.muted { color: var(--muted); }
+
+/* Header / footer */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 3rem;
+}
+.site-name { font-weight: 600; color: var(--fg); text-decoration: none; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover, .site-header nav a[aria-current='page'] { color: var(--fg); }
+.site-footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+.site-footer p { margin: 0.25rem 0; }
+
+/* Home */
+.lede { font-size: 1.2rem; margin: 0 0 1rem; }
+.project-list, .writing-list { list-style: none; padding: 0; margin: 0; }
+.project-list li { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.project-list li:first-child { padding-top: 0.25rem; }
+.project-list h3 { margin: 0 0 0.25rem; }
+.project-list p { margin: 0.25rem 0; }
+.figure { font-variant-numeric: tabular-nums; font-weight: 600; }
+.writing-list li { margin: 0.5rem 0; }
+
+/* Status pill */
+.status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05rem 0.35rem;
+  margin-left: 0.5rem;
+  vertical-align: 0.15em;
+  font-weight: 500;
+}
+
+/* Case study */
+.meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 2rem; }
+.question { font-size: 1.1rem; }
+.key-facts { display: grid; gap: 1rem; margin: 2rem 0; }
+@media (min-width: 40rem) { .key-facts { grid-template-columns: 1fr 1fr; } }
+.key-facts section { border-left: 3px solid var(--rule); padding-left: 1rem; }
+.key-facts h2 {
+  border: 0; margin: 0 0 0.25rem; padding: 0;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+}
+.key-facts .number { font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 0; }
+.key-facts .number span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.key-facts p { margin: 0.25rem 0; }
+
+.moment { margin: 2rem 0; }
+.moment h3 { margin-bottom: 0.25rem; }
+.moment dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0; font-size: 0.9rem; }
+.moment dt { color: var(--muted); }
+.moment dd { margin: 0; }
+.moment .verdict { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.moment .verdict p { margin: 0; }
+
+.placeholder-banner {
+  background: var(--note-bg);
+  color: var(--note-fg);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin: 0 0 2rem;
+}
+.project-list li:last-child { border-bottom: 0; }
