@@ -6,7 +6,7 @@ Personal portfolio. Each project lives in its own repo; this site holds one writ
 
 - **Astro, static output, zero client-side JS.** Every page is plain HTML with inlined CSS (about 8 KB). Nothing here is interactive, so nothing ships JavaScript.
 - **Typed content collections.** The case-study rules (one number, one failure, 3 to 5 AI-use moments) live in `src/content.config.ts`. A page that breaks them fails the build instead of shipping half-done.
-- **One self-hosted serif (Source Serif 4), one column, automatic dark mode.** The font is one ~50 KB variable file for Latin text; small UI text uses system sans. No images, analytics or animation.
+- **Datasheet styling: IBM Plex Sans and Plex Mono, ink on white, one cobalt accent.** Fonts are self-hosted (Latin only, about 75 KB total). Hairline rules and tables instead of cards, pills or shadows. Motion is CSS only (view transitions, scroll reveals) and is off under reduced-motion.
 - **GitHub Actions to Pages.** Every PR builds (and so validates content); only `main` deploys.
 
 ## Run it

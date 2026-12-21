@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const toc = [
-  { id: 'key-facts', text: 'The number & the failure' },
+  { id: 'key-facts', text: 'Result and failure' },
   ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
   { id: 'how-this-was-built', text: 'How this was built' },
 ];
@@ -23,30 +23,30 @@ const d = entry.data;
   <article class="case">
     {d.placeholder && <Placeholder />}
     <header class="case-header">
-      <p class="eyebrow">
-        <span class="area">{d.area}</span>
-        <span class="status">{d.status.replace('-', ' ')}</span>
-        {d.repo && <a href={d.repo}>View code</a>}
-      </p>
       <h1 style={`view-transition-name: title-${entry.id}`}>{d.title}</h1>
       <p class="lede">{d.question}</p>
-      {d.stack.length > 0 && (
-        <ul class="stack" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
-      )}
     </header>
 
-    <div class="key-facts" id="key-facts">
-      <section aria-labelledby="number">
-        <h2 id="number" class="label">The number</h2>
-        <p class="number">{d.headline.value}{d.headline.unit && <span class="unit"> {d.headline.unit}</span>}</p>
-        <p class="fact-note">{d.headline.context}</p>
-      </section>
-      <section aria-labelledby="failure">
-        <h2 id="failure" class="label">What went wrong</h2>
-        <p class="failure-title">{d.failure.title}</p>
-        <p class="fact-note">{d.failure.detail}</p>
-      </section>
-    </div>
+    <dl class="spec" id="key-facts">
+      <div><dt>Area</dt><dd>{d.area}</dd></div>
+      <div><dt>Status</dt><dd>{d.status.replace('-', ' ')}</dd></div>
+      {d.stack.length > 0 && <div><dt>Stack</dt><dd>{d.stack.join(', ')}</dd></div>}
+      {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></div>}
+      <div class="spec-key">
+        <dt>Result</dt>
+        <dd>
+          <span class="number">{d.headline.value}{d.headline.unit && <span class="unit"> {d.headline.unit}</span>}</span>
+          <span class="fact-note">{d.headline.context}</span>
+        </dd>
+      </div>
+      <div class="spec-key">
+        <dt>Failure</dt>
+        <dd>
+          <span class="failure-title">{d.failure.title}</span>
+          <span class="fact-note">{d.failure.detail}</span>
+        </dd>
+      </div>
+    </dl>
 
     <div class="prose">
       <Content />
@@ -61,8 +61,11 @@ const d = entry.data;
       <ol class="moments">
         {d.aiMoments.map((m, i) => (
           <li class="moment reveal" aria-labelledby={`moment-${i + 1}`}>
-            <h3 id={`moment-${i + 1}`}>{m.task}</h3>
-            <p class="moment-meta"><code>{m.model}</code> <span aria-hidden="true">·</span> {m.harness}</p>
+            <h3 id={`moment-${i + 1}`}><span class="moment-id">{i + 1}.</span> {m.task}</h3>
+            <dl class="moment-meta">
+              <div><dt>model</dt><dd>{m.model}</dd></div>
+              <div><dt>harness</dt><dd>{m.harness}</dd></div>
+            </dl>
             <pre class="prompt"><code>{m.prompt}</code></pre>
             <dl class="verdict">
               <dt>Kept</dt><dd>{m.accepted}</dd>
