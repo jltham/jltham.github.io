@@ -34,6 +34,8 @@ const projects = defineCollection({
     summary: z.string(),
     /** The question the project answers. */
     question: z.string(),
+    /** Short theme label used to group and tag the project, e.g. "Retrieval & evals". */
+    area: z.string(),
     status: z.enum(['planned', 'in-progress', 'done']),
     /** Sort order on the home page, lowest first. */
     order: z.number().int(),

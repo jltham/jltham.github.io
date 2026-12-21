@@ -6,7 +6,7 @@ Personal portfolio. Each project lives in its own repo; this site holds one writ
 
 - **Astro, static output, zero client-side JS.** Every page is plain HTML with inlined CSS (about 8 KB). Nothing here is interactive, so nothing ships JavaScript.
 - **Typed content collections.** The case-study rules (one number, one failure, 3 to 5 AI-use moments) live in `src/content.config.ts`. A page that breaks them fails the build instead of shipping half-done.
-- **System fonts, one column, automatic dark mode.** No web fonts, images, analytics or animation to slow it down or date it.
+- **Datasheet styling: IBM Plex Sans and Plex Mono, ink on white, one cobalt accent.** Fonts are self-hosted (Latin only, about 75 KB total). Hairline rules and tables instead of cards, pills or shadows. Motion is CSS only (view transitions, scroll reveals) and is off under reduced-motion.
 - **GitHub Actions to Pages.** Every PR builds (and so validates content); only `main` deploys.
 
 ## Run it
@@ -21,12 +21,15 @@ Requires Node 22.23 or later.
 
 ## Adding a project write-up
 
+Each project also gets an animated schematic in `src/components/Schematic.astro` (add a case for the new id) and a signal colour in `global.css` under "Per-project signal colours". Schematics show what the system does, never a result.
+
 Create `src/content/projects/<slug>.md`. The slug becomes `/projects/<slug>/`. Frontmatter:
 
 | Field | Required | What goes in it |
 | --- | --- | --- |
 | `title`, `summary` | yes | Name, and one sentence for the home page. |
 | `question` | yes | The question the project answers. |
+| `area` | yes | Short theme label, e.g. "Efficiency". Shown on the home page card. |
 | `status` | yes | `planned`, `in-progress` or `done`. |
 | `order` | yes | Position on the home page, lowest first. |
 | `repo` | no | Link to the project's own repo. |

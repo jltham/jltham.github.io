@@ -2,53 +2,86 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
+import Schematic from '../components/Schematic.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const writing = await getCollection('writing');
+
+// How every write-up is organised. Shown once here so readers know what to expect.
+const principles = [
+  { title: 'One number', text: 'Each project leads with a single measured result and the baseline it is measured against.' },
+  { title: 'One failure', text: 'Each one names something that went wrong, how I caught it, and what changed.' },
+  { title: 'The AI work, shown', text: '3 to 5 moments per project: the prompt, model and harness, what I kept, and what I rejected.' },
+];
 ---
 <Base>
-  <h1>{SITE.tagline}</h1>
-  <p class="lede muted">
-    <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
-    TODO: who I am and what I work on, in two sentences.
-  </p>
+  <section class="hero">
+    <h1 class="rise" style="--i:0">{SITE.tagline.split(' ').map((w, i) => <>{i > 0 && ' '}{w.includes('-') ? <span class="nowrap">{w}</span> : w}</>)}</h1>
+    <div class="rise" style="--i:1"><Schematic id="hero" mode="hero" /></div>
+    <p class="lede rise" style="--i:2">
+      <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
+      TODO: who I am and what I work on, in two sentences.
+    </p>
+  </section>
 
-  <h2 id="projects">Projects</h2>
-  <p class="muted">Each write-up leads with one number and one thing that went wrong, then shows how AI was used to build it.</p>
-  <ul class="project-list">
-    {projects.map((p) => (
-      <li>
-        <h3>
-          <a href={`/projects/${p.id}/`}>{p.data.title}</a>
-          <span class="status">{p.data.status.replace('-', ' ')}</span>
-        </h3>
-        <p>{p.data.summary}</p>
-        <p class="muted">
-          <span class="figure">{p.data.headline.value}{p.data.headline.unit && ` ${p.data.headline.unit}`}</span>
-          {' '}· {p.data.headline.context}
-        </p>
-      </li>
-    ))}
-  </ul>
+  <section aria-labelledby="work" class="block">
+    <h2 id="work" class="section-title">Work</h2>
+    <ol class="tiles">
+      {projects.map((p, i) => (
+        <li class="reveal" data-project={p.id}>
+          <a class="tile" href={`/projects/${p.id}/`}>
+            <span class="tile-fig">
+              <Schematic id={p.id} />
+              <span class="fig-cap">Fig. {i + 1} · {p.data.area}</span>
+            </span>
+            <span class="tile-body">
+              <span class="row-title" style={`view-transition-name: title-${p.id}`}>{p.data.title}</span>
+              <span class="row-summary">{p.data.summary}</span>
+              <span class="tile-meta">
+                <span>result: <b>{p.data.headline.value}{p.data.headline.unit && ` ${p.data.headline.unit}`}</b></span>
+                <span>status: {p.data.status.replace('-', ' ')}</span>
+              </span>
+              <span class="teaser"><span class="teaser-k">what broke</span> {p.data.failure.title}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="approach" class="block">
+    <h2 id="approach" class="section-title">How each write-up works</h2>
+    <dl class="principles">
+      {principles.map((p) => (
+        <div class="reveal">
+          <dt>{p.title}</dt>
+          <dd>{p.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
   {writing.length > 0 && (
-    <>
-      <h2 id="writing">Writing</h2>
+    <section aria-labelledby="writing" class="block">
+      <h2 id="writing" class="section-title">Writing</h2>
       <ul class="writing-list">
         {writing.map((w) => (
-          <li>
-            <a href={`/writing/${w.id}/`}>{w.data.title}</a>
-            <span class="muted"> · {w.data.summary}</span>
+          <li class="reveal">
+            <a href={`/writing/${w.id}/`}>
+              <span class="w-title" style={`view-transition-name: title-${w.id}`}>{w.data.title}</span>
+              <span class="w-summary">{w.data.summary}</span>
+            </a>
           </li>
         ))}
       </ul>
-    </>
+    </section>
   )}
 
-  <h2 id="about">About</h2>
-  <p>
-    TODO: a short paragraph. Current role in general terms (no confidential detail), what kind of work you want next,
-    and how to reach you.
-  </p>
-  {SITE.links.cv && <p><a href={SITE.links.cv}>CV (PDF)</a></p>}
+  <section aria-labelledby="about" class="block reveal">
+    <h2 id="about" class="section-title">About</h2>
+    <p>
+      TODO: a short paragraph. Current role in general terms (no confidential detail), what kind of work you want next,
+      and how to reach you.
+    </p>
+  </section>
 </Base>

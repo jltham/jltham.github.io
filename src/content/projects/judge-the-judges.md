@@ -2,6 +2,7 @@
 title: "Judge the judges"
 summary: "Does a panel of LLM judges agree with human labels better than a single judge, and at what cost?"
 question: "TODO: e.g. On a labelled set, how much does a judge panel improve agreement with humans over the best single judge, per dollar?"
+area: "LLM evaluation"
 status: planned
 order: 3
 # repo: "https://github.com/jltham/judge-the-judges"  # TODO: uncomment once the repo exists

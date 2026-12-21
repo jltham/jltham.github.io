@@ -2,6 +2,7 @@
 title: "Spec-sheet RAG analyst"
 summary: "A retrieval-augmented analyst over public AI accelerator datasheets and MLPerf results, with retrieval evals."
 question: "TODO: e.g. How often does retrieval surface the right datasheet table before the model answers, and what breaks it?"
+area: "Retrieval & evals"
 status: planned
 order: 1
 # repo: "https://github.com/jltham/spec-sheet-rag"  # TODO: uncomment once the repo exists

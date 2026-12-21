@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import Toc from '../../components/Toc.astro';
+import Schematic from '../../components/Schematic.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -9,54 +11,75 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = [
+  { id: 'key-facts', text: 'Result and failure' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  { id: 'how-this-was-built', text: 'How this was built' },
+];
 const d = entry.data;
 ---
-<Base title={d.title} description={d.summary}>
-  <article>
+<Base title={d.title} description={d.summary} progress>
+  <Toc slot="aside" items={toc} />
+  <article class="case" data-project={entry.id}>
     {d.placeholder && <Placeholder />}
-    <h1>{d.title}</h1>
-    <p class="meta">
-      <span class="status" style="margin-left:0">{d.status.replace('-', ' ')}</span>
-      {d.stack.length > 0 && <> · {d.stack.join(', ')}</>}
-      {d.repo && <> · <a href={d.repo}>Code</a></>}
-    </p>
-    <p class="question">{d.question}</p>
+    <header class="case-header">
+      <h1 style={`view-transition-name: title-${entry.id}`}>{d.title}</h1>
+      <p class="lede">{d.question}</p>
+      <figure class="case-fig">
+        <Schematic id={entry.id} mode="hero" />
+        <figcaption>Schematic · what the system does, not a result</figcaption>
+      </figure>
+    </header>
 
-    <div class="key-facts">
-      <section aria-labelledby="number">
-        <h2 id="number">The number</h2>
-        <p class="number">{d.headline.value}{d.headline.unit && <span> {d.headline.unit}</span>}</p>
-        <p class="muted">{d.headline.context}</p>
-      </section>
-      <section aria-labelledby="failure">
-        <h2 id="failure">What went wrong</h2>
-        <p><strong>{d.failure.title}</strong></p>
-        <p class="muted">{d.failure.detail}</p>
-      </section>
+    <dl class="spec" id="key-facts">
+      <div><dt>Area</dt><dd>{d.area}</dd></div>
+      <div><dt>Status</dt><dd>{d.status.replace('-', ' ')}</dd></div>
+      {d.stack.length > 0 && <div><dt>Stack</dt><dd>{d.stack.join(', ')}</dd></div>}
+      {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></div>}
+      <div class="spec-key">
+        <dt>Result</dt>
+        <dd>
+          <span class="number">{d.headline.value}{d.headline.unit && <span class="unit"> {d.headline.unit}</span>}</span>
+          <span class="fact-note">{d.headline.context}</span>
+        </dd>
+      </div>
+      <div class="spec-key">
+        <dt>Failure</dt>
+        <dd>
+          <span class="failure-title">{d.failure.title}</span>
+          <span class="fact-note">{d.failure.detail}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <Content />
     </div>
 
-    <Content />
-
-    <h2 id="how-this-was-built">How this was built</h2>
-    <p class="muted">
-      A curated set of moments where AI did real work on this project: the prompt, the model, the harness,
-      what I kept, and what I threw out.
-    </p>
-    {d.aiMoments.map((m, i) => (
-      <section class="moment" aria-labelledby={`moment-${i + 1}`}>
-        <h3 id={`moment-${i + 1}`}>{i + 1}. {m.task}</h3>
-        <dl>
-          <dt>Model</dt><dd><code>{m.model}</code></dd>
-          <dt>Harness</dt><dd>{m.harness}</dd>
-        </dl>
-        <pre><code>{m.prompt}</code></pre>
-        <div class="verdict">
-          <p><strong>Kept:</strong> {m.accepted}</p>
-          <p><strong>Rejected:</strong> {m.rejected}</p>
-          <p><strong>Why:</strong> {m.why}</p>
-        </div>
-      </section>
-    ))}
+    <section class="built" aria-labelledby="how-this-was-built">
+      <h2 id="how-this-was-built">How this was built</h2>
+      <p class="section-note">
+        A curated set of moments where AI did real work on this project: the prompt, the model, the harness,
+        what I kept, and what I threw out.
+      </p>
+      <ol class="moments">
+        {d.aiMoments.map((m, i) => (
+          <li class="moment reveal" aria-labelledby={`moment-${i + 1}`}>
+            <h3 id={`moment-${i + 1}`}><span class="moment-id">{i + 1}.</span> {m.task}</h3>
+            <dl class="moment-meta">
+              <div><dt>model</dt><dd>{m.model}</dd></div>
+              <div><dt>harness</dt><dd>{m.harness}</dd></div>
+            </dl>
+            <pre class="prompt"><code>{m.prompt}</code></pre>
+            <dl class="verdict">
+              <dt>Kept</dt><dd>{m.accepted}</dd>
+              <dt>Rejected</dt><dd>{m.rejected}</dd>
+              <dt>Why</dt><dd>{m.why}</dd>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
   </article>
 </Base>
