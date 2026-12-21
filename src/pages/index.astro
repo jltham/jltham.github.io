@@ -5,32 +5,47 @@ import { SITE } from '../site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const writing = await getCollection('writing');
+
+// How every write-up is organised. Shown once here so readers know what to expect.
+const principles = [
+  { title: 'One number', text: 'Each project leads with a single measured result and the baseline it is measured against.' },
+  { title: 'One failure', text: 'Each one names something that went wrong, how I caught it, and what changed.' },
+  { title: 'The AI work, shown', text: '3 to 5 moments per project: the prompt, model and harness, what I kept, and what I rejected.' },
+];
 ---
 <Base>
   <section class="hero">
-    <h1>{SITE.tagline}</h1>
-    <p class="lede">
+    <p class="eyebrow-text rise" style="--i:0">AI systems · Evaluation · Efficiency</p>
+    <h1 class="rise" style="--i:1">{SITE.tagline.split(' ').map((w, i) => <>{i > 0 && ' '}{w.includes('-') ? <span class="nowrap">{w}</span> : w}</>)}</h1>
+    <p class="lede rise" style="--i:2">
       <!-- TODO: two sentences on who you are and what you work on. Keep it concrete: role, domain, what you measure. -->
       TODO: who I am and what I work on, in two sentences.
     </p>
+    <span class="hero-rule" aria-hidden="true"></span>
   </section>
 
-  <section aria-labelledby="projects">
-    <h2 id="projects" class="label">Projects</h2>
-    <p class="section-note">Each write-up leads with one number and one thing that went wrong, then shows how AI was used to build it.</p>
-    <ol class="project-list">
+  <section aria-labelledby="work" class="block">
+    <header class="block-head">
+      <h2 id="work" class="label">Selected work</h2>
+      <p class="count">{String(projects.length).padStart(2, '0')} projects</p>
+    </header>
+    <ol class="cards">
       {projects.map((p, i) => (
-        <li>
-          <a class="project-card" href={`/projects/${p.id}/`}>
-            <span class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="body">
-              <span class="title">{p.data.title}</span>
-              <span class="summary">{p.data.summary}</span>
+        <li class="reveal">
+          <a class="card" href={`/projects/${p.id}/`}>
+            <span class="card-top">
+              <span class="index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="area">{p.data.area}</span>
               <span class="status">{p.data.status.replace('-', ' ')}</span>
             </span>
-            <span class="figure">
-              <span class="value">{p.data.headline.value}</span>
-              {p.data.headline.unit && <span class="unit">{p.data.headline.unit}</span>}
+            <span class="card-title" style={`view-transition-name: title-${p.id}`}>{p.data.title}</span>
+            <span class="card-summary">{p.data.summary}</span>
+            <span class="card-foot">
+              <span class="figure">
+                <span class="value">{p.data.headline.value}</span>
+                {p.data.headline.unit && <span class="unit">{p.data.headline.unit}</span>}
+              </span>
+              <span class="go" aria-hidden="true">Read →</span>
             </span>
           </a>
         </li>
@@ -38,26 +53,46 @@ const writing = await getCollection('writing');
     </ol>
   </section>
 
+  <section aria-labelledby="approach" class="block">
+    <header class="block-head">
+      <h2 id="approach" class="label">How each write-up works</h2>
+    </header>
+    <ol class="principles">
+      {principles.map((p, i) => (
+        <li class="reveal">
+          <span class="index">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   {writing.length > 0 && (
-    <section aria-labelledby="writing">
-      <h2 id="writing" class="label">Writing</h2>
+    <section aria-labelledby="writing" class="block">
+      <header class="block-head">
+        <h2 id="writing" class="label">Writing</h2>
+      </header>
       <ul class="writing-list">
         {writing.map((w) => (
-          <li>
-            <a href={`/writing/${w.id}/`}>{w.data.title}</a>
-            <p>{w.data.summary}</p>
+          <li class="reveal">
+            <a href={`/writing/${w.id}/`}>
+              <span class="w-title" style={`view-transition-name: title-${w.id}`}>{w.data.title}</span>
+              <span class="w-summary">{w.data.summary}</span>
+            </a>
           </li>
         ))}
       </ul>
     </section>
   )}
 
-  <section aria-labelledby="about">
-    <h2 id="about" class="label">About</h2>
+  <section aria-labelledby="about" class="block reveal">
+    <header class="block-head">
+      <h2 id="about" class="label">About</h2>
+    </header>
     <p>
       TODO: a short paragraph. Current role in general terms (no confidential detail), what kind of work you want next,
       and how to reach you.
     </p>
-    {SITE.links.cv && <p><a href={SITE.links.cv}>CV (PDF)</a></p>}
   </section>
 </Base>

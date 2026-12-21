@@ -1,0 +1,12 @@
+---
+interface Props {
+  items: { id: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="toc" aria-label="On this page">
+  <p class="label">On this page</p>
+  <ol>
+    {items.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}
+  </ol>
+</nav>

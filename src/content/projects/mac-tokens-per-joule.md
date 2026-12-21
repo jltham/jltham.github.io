@@ -2,6 +2,7 @@
 title: "Tokens per joule on a Mac"
 summary: "Energy per generated token for MLX, llama.cpp and Ollama on an M4 with 32 GB, measured two ways: powermetrics and a wall meter."
 question: "TODO: e.g. Which local inference runtime gives the most tokens per joule on an M4, and how far apart are software and wall-meter readings?"
+area: "Efficiency"
 status: planned
 order: 2
 # repo: "https://github.com/jltham/mac-tokens-per-joule"  # TODO: uncomment once the repo exists

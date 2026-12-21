@@ -6,11 +6,14 @@ import { SITE } from '../site';
 interface Props {
   title?: string;
   description?: string;
+  /** Adds a reading-progress bar along the top edge (case studies, essays). */
+  progress?: boolean;
 }
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, progress = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const isHome = path === '/';
 ---
 <!doctype html>
 <html lang="en">
@@ -29,24 +32,35 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="site-name" href="/">{SITE.name}</a>
-      <nav aria-label="Primary">
-        <a href="/#projects" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
-        <a href="/#writing" aria-current={path.startsWith('/writing') ? 'page' : undefined}>Writing</a>
-        <a href="/#about">About</a>
-      </nav>
-    </header>
-    <main id="main">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <p>
-        <a href={SITE.links.github}>GitHub</a>
-        {SITE.links.linkedin && <> · <a href={SITE.links.linkedin}>LinkedIn</a></>}
-        {SITE.links.email && <> · <a href={`mailto:${SITE.links.email}`}>Email</a></>}
-      </p>
-      <p class="muted">Static HTML, no tracking, no client-side JavaScript. <a href="https://github.com/jltham/jltham.github.io">Source</a>.</p>
-    </footer>
+    {progress && <div class="progress" aria-hidden="true"></div>}
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+          <a class="site-name" href="/">{SITE.name}</a>
+          <p class="site-role">{SITE.role}</p>
+          <nav aria-label="Primary" class="primary-nav">
+            <a href="/#work" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Work</a>
+            <a href="/#writing" aria-current={path.startsWith('/writing') ? 'page' : undefined}>Writing</a>
+            <a href="/#about">About</a>
+          </nav>
+          {!isHome && <a class="back" href="/#work"><span aria-hidden="true">←</span> All work</a>}
+          <slot name="aside" />
+          <p class="sidebar-links">
+            <a href={SITE.links.github}>GitHub</a>
+            {SITE.links.linkedin && <a href={SITE.links.linkedin}>LinkedIn</a>}
+            {SITE.links.email && <a href={`mailto:${SITE.links.email}`}>Email</a>}
+            {SITE.links.cv && <a href={SITE.links.cv}>CV</a>}
+          </p>
+        </div>
+      </aside>
+      <div class="content">
+        <main id="main">
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <p>Static HTML and CSS. No tracking, no client-side JavaScript. <a href="https://github.com/jltham/jltham.github.io">Source</a>.</p>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>

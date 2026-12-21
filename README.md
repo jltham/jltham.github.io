@@ -27,6 +27,7 @@ Create `src/content/projects/<slug>.md`. The slug becomes `/projects/<slug>/`. F
 | --- | --- | --- |
 | `title`, `summary` | yes | Name, and one sentence for the home page. |
 | `question` | yes | The question the project answers. |
+| `area` | yes | Short theme label, e.g. "Efficiency". Shown on the home page card. |
 | `status` | yes | `planned`, `in-progress` or `done`. |
 | `order` | yes | Position on the home page, lowest first. |
 | `repo` | no | Link to the project's own repo. |
